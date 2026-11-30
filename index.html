@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apps - Android Apps &amp; Games</title>
-  <meta name="description" content="Personal F-Droid repository for Android games and apps.">
+  <meta name="description" content="Personal Android apps and games repository. Install via F-Droid or download APKs directly.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="favicon.png">
@@ -28,137 +28,264 @@
       line-height: 1.5;
       padding: 32px 16px;
     }
-    .container { max-width: 840px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 36px; }
-    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
-    header p { color: var(--text-muted); margin-bottom: 20px; }
-    .repo-box {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+    .repo-banner {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
     }
-    .repo-box code {
-      color: var(--accent);
-      font-size: 0.9rem;
-      word-break: break-all;
+    .repo-banner-text {
+      flex: 1 1 340px;
     }
-    .btn {
-      display: inline-block;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
+    .repo-banner-text h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .repo-url-box {
+      background: #0d1117;
       border: 1px solid var(--border);
-      color: var(--text);
-      background: var(--badge-bg);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+      word-break: break-all;
+      margin-top: 10px;
+      user-select: all;
     }
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+    .qr-container {
+      text-align: center;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .apps-grid { display: grid; gap: 20px; }
-    .app-card {
+    .qr-container img {
+      border-radius: 8px;
+      background: white;
+      padding: 6px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .qr-container span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cards-grid {
+      display: grid;
+      gap: 20px;
+    }
+    .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .app-header { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .card-header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
     .app-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      object-fit: cover;
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
       background: var(--badge-bg);
+      object-fit: cover;
       flex-shrink: 0;
     }
-    .app-icon-placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-weight: 600;
+    .app-info h2 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
     }
-    .app-title-group h2 { font-size: 1.35rem; }
-    .app-pkg { color: var(--text-muted); font-size: 0.85rem; font-family: monospace; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .badge {
-      background: var(--badge-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-    .app-summary { font-weight: 500; margin-bottom: 8px; }
-    .app-desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; }
-    .app-footer {
+    .meta {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      gap: 6px;
     }
-    .app-meta { color: var(--text-muted); font-size: 0.85rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #1f6feb22;
+      color: #58a6ff;
+      border: 1px solid #1f6feb44;
+      font-family: ui-monospace, monospace;
+    }
+    .badge.secondary {
+      background: var(--badge-bg);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+    .badge.size {
+      background: #23863622;
+      color: #3fb950;
+      border-color: #23863644;
+    }
+    .description {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--badge-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background: #30363d;
+    }
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Apps</h1>
-      <p>Personal F-Droid repository for Android games and apps.</p>
-      <div class="repo-box">
-        <code>https://cobrasanjay1.github.io/apps/fdroid/repo</code>
-        <a class="btn" href="fdroidrepos://cobrasanjay1.github.io/apps/fdroid/repo">Add to F-Droid</a>
-      </div>
+      <p>Android games and apps catalog &mdash; install with F-Droid or download APK directly.</p>
     </header>
-    <main class="apps-grid">
-      
-    <article class="app-card">
-      <div class="app-header">
-        <img class="app-icon" src="fdroid/repo/icons/com.android.bingo.png" alt="Bingo icon">
-        <div class="app-title-group">
-          <h2>Bingo</h2>
-          <p class="app-pkg">com.android.bingo</p>
-          <div class="badges"><span class="badge">fdroid</span></div>
+
+    <section class="repo-banner">
+      <div class="repo-banner-text">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          F-Droid Repository URL
+        </h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">
+          Add this repository in F-Droid for automated background updates and verified releases:
+        </p>
+        <div class="repo-url-box">https://cobrasanjay1.github.io/apps/fdroid/repo</div>
+        <div style="margin-top: 14px;">
+          <a href="fdroidrepos://cobrasanjay1.github.io/apps/fdroid/repo" class="btn btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">
+            + Add to F-Droid App
+          </a>
         </div>
       </div>
-      <p class="app-summary"></p>
-      <p class="app-desc"></p>
-      <div class="app-footer">
-        <span class="app-meta">v1.0 (1) &middot; 6.7 MB &middot; Android SDK 26+</span>
-        <a class="btn btn-primary" href="fdroid/repo/com.android.bingo_1.apk" download>Download APK</a>
+      <div class="qr-container">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https:%2F%2Fcobrasanjay1.github.io%2Fapps%2Ffdroid%2Frepo" alt="F-Droid Repo QR Code" width="130" height="130">
+        <span>Scan in F-Droid</span>
       </div>
-    </article>
-    <article class="app-card">
-      <div class="app-header">
-        <img class="app-icon" src="fdroid/repo/icons/com.cobra.shadowhunt.png" alt="Shadow Hunt icon">
-        <div class="app-title-group">
-          <h2>Shadow Hunt</h2>
-          <p class="app-pkg">com.cobra.shadowhunt</p>
-          <div class="badges"><span class="badge">Games</span></div>
+    </section>
+
+    <main>
+      <h2 class="section-title">Available Applications</h2>
+      <div class="cards-grid">
+        
+      <article class="card">
+        <div class="card-header">
+          <img src="fdroid/repo/icons/com.android.bingo.png" alt="Bingo icon" class="app-icon" onerror="this.onerror=null;this.src='fdroid/repo/icons/icon.png'">
+          <div class="app-info">
+            <h2>Bingo</h2>
+            <div class="meta">
+              <span class="badge">v1.0 (1)</span>
+              <span class="badge secondary">com.android.bingo</span>
+              <span class="badge size">6.7 MB</span>
+            </div>
+          </div>
         </div>
+        <p class="description"></p>
+        <div class="card-actions">
+          <a href="fdroid/repo/com.android.bingo_1.apk" class="btn btn-primary" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <a href="fdroidrepos://cobrasanjay1.github.io/apps/fdroid/repo" class="btn btn-secondary">
+            Open in F-Droid
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-header">
+          <img src="fdroid/repo/icons/com.cobra.shadowhunt.png" alt="Shadow Hunt icon" class="app-icon" onerror="this.onerror=null;this.src='fdroid/repo/icons/icon.png'">
+          <div class="app-info">
+            <h2>Shadow Hunt</h2>
+            <div class="meta">
+              <span class="badge">v0.1.0 (29933814)</span>
+              <span class="badge secondary">com.cobra.shadowhunt</span>
+              <span class="badge size">74.2 MB</span>
+            </div>
+          </div>
+        </div>
+        <p class="description">Real-world multiplayer GPS hide-and-seek game</p>
+        <div class="card-actions">
+          <a href="fdroid/repo/com.cobra.shadowhunt_29933814.apk" class="btn btn-primary" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download APK
+          </a>
+          <a href="fdroidrepos://cobrasanjay1.github.io/apps/fdroid/repo" class="btn btn-secondary">
+            Open in F-Droid
+          </a>
+        </div>
+      </article>
       </div>
-      <p class="app-summary">Real-world multiplayer GPS hide-and-seek game</p>
-      <p class="app-desc">Shadow Hunt is a real-world multiplayer GPS game where Hunters track down<br>Shadows across a physical play area.<br>Features:<br>- Classic Hunt, Contagion, Last Shadow Standing, and Extraction modes<br>- Periodic blurred location pings and proximity-based tagging<br>- Safety geofencing, pace reminders, and server-authoritative match state</p>
-      <div class="app-footer">
-        <span class="app-meta">v0.1.0 (29933797) &middot; 74.2 MB &middot; Android SDK 24+</span>
-        <a class="btn btn-primary" href="fdroid/repo/com.cobra.shadowhunt_29933797.apk" download>Download APK</a>
-      </div>
-    </article>
     </main>
+
+    <footer>
+      <p>Hosted on GitHub Pages &bull; Releases signed with custom private keys</p>
+    </footer>
   </div>
 </body>
 </html>
