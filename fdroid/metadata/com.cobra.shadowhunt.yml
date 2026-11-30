@@ -1,0 +1,17 @@
+Categories:
+  - Games
+License: Unknown
+Name: Shadow Hunt
+Summary: Real-world multiplayer GPS hide-and-seek game
+Description: |
+  Shadow Hunt is a real-world multiplayer GPS game where Hunters track down
+  Shadows across a physical play area.
+
+  Features:
+  - Classic Hunt, Contagion, Last Shadow Standing, and Extraction modes
+  - Periodic blurred location pings and proximity-based tagging
+  - Safety geofencing, pace reminders, and server-authoritative match state
+SourceCode: https://github.com/cobrasanjay1/shadow-hunt
+IssueTracker: https://github.com/cobrasanjay1/shadow-hunt/issues
+RepoType: git
+Repo: https://github.com/cobrasanjay1/shadow-hunt.git
